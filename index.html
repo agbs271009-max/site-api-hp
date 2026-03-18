@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Personagens de Harry Potter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1e1e2f;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #2c2c3e;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .name {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .house {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .raca{
+          font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Personagens de Harry Potter</h1>
+  <div class="container" id="container"></div>
+
+  <script>
+    const container = document.getElementById("container");
+
+    async function carregarPersonagens() {
+      try {
+        const res = await fetch("https://hp-api.onrender.com/api/characters");
+        const data = await res.json();
+
+        const personagens = data.slice(0, 20);
+
+        personagens.forEach(p => {
+          const card = document.createElement("div");
+          card.classList.add("card");
+
+          card.innerHTML = `
+            <img src="${p.image || 'https://via.placeholder.com/200x250'}" />
+            <div class="name">${p.name}</div>
+            <div class="house">${p.house || 'Sem casa'}</div>
+            <div class ="raca">${p.species}</div>
+          `;
+
+          container.appendChild(card);
+        });
+
+        console.log(data)
+
+      } catch (erro) {
+        container.innerHTML = "<p>Erro ao carregar personagens 😢</p>";
+        console.error(erro);
+      }
+    }
+
+    carregarPersonagens();
+  </script>
+
+</body>
+</html>
